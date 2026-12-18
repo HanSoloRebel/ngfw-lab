@@ -18,6 +18,6 @@ if [ ! -f $CERT ]; then
    > /dev/null 2>&1
 fi
 
-echo "<h1>It's a live!</h1>" > server/index.html
+echo "<h1>It's a live!</h1>" > /server/index.html
 
-exec tail -f /dev/null
+exec python3 /server/main.py --directory /server

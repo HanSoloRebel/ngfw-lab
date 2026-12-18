@@ -5,9 +5,7 @@ RUN apt update && \
         openssl \
     && rm -rf /var/lib/apt/lists/*
 
-COPY main.py /server/main.py
+COPY main.py /server/
 COPY --chmod=755 entrypoint.sh /entrypoint.sh
-
-WORKDIR /server
 
 ENTRYPOINT ["/entrypoint.sh"]
