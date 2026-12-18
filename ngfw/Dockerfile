@@ -8,6 +8,7 @@ RUN apt update && \
         python3-yaml \
     && rm -rf /var/lib/apt/lists/*
 
+COPY main.py policy.py utils.py /ngfw/
 COPY --chmod=755 entrypoint.sh /entrypoint.sh
 
 ENTRYPOINT ["/entrypoint.sh"]
