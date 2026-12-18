@@ -1,0 +1,32 @@
+
+subnets:
+  lan: 192.168.1.0/24
+  wan: 10.10.1.0/24
+
+default_action: drop
+
+rules:
+  - name: http
+    src: 192.168.1.0/24
+    dst: any
+    proto: tcp
+    dport: 80
+    action: accept
+
+  - name: https
+    src: 192.168.1.0/24
+    dst: any
+    proto: tcp
+    dport: 443
+    action: accept
+
+  - name: blacklist
+    src: any
+    dst: 10.10.1.98/32
+    action: drop
+
+nat:
+  - name: nat
+    src: 192.168.1.0/24
+    dst: any
+    action: masquerade
