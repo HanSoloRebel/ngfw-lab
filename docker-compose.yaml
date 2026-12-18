@@ -1,0 +1,41 @@
+services:
+  client:
+    build: ./client
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      lan:
+        ipv4_address: 192.168.1.22
+
+  ngfw:
+    build: ./ngfw
+    privileged: true
+    sysctls:
+      - net.ipv4.ip_forward=1
+    environment:
+      - POLICY=/etc/ngfw/policy.yaml
+    volumes:
+      - ./ngfw/policy.yaml:/etc/ngfw/policy.yaml:ro
+    networks:
+      lan:
+        ipv4_address: 192.168.1.2
+      wan:
+        ipv4_address: 10.10.1.2
+
+  server:
+    build: ./server
+    networks:
+      wan:
+        ipv4_address: 10.10.1.22
+
+networks:
+  lan:
+    ipam:
+      config:
+        - subnet: 192.168.1.0/24
+
+  wan:
+    ipam:
+      config:
+        - subnet: 10.10.1.0/24
